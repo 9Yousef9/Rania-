@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أميرتي الغالية رنيا</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Reem+Kufi:wght@400;700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           🎨 1. تهيئة النظام والخلفيات الطبيعية الرومانسية
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(rgba(15, 0, 20, 0.4), rgba(30, 0, 45, 0.5)), 
+                        url('https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=1920') no-repeat center center fixed;
+            background-size: cover;
+            color: #ffffff;
+            overflow-x: hidden;
+            text-align: center;
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            user-select: none;
+            transition: background 1.5s ease-in-out;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ==========================================================================
+           🦋 2. جزيئات الحب والفراشات المتساقطة
+           ========================================================================== */
+        .ambient-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2;
+            animation: advancedFall 8s linear infinite;
+            opacity: 0;
+            filter: drop-shadow(0 0 8px currentColor);
+            font-weight: 900;
+            top: -60px;
+        }
+
+        @keyframes advancedFall {
+            0% { transform: translateY(0) translateX(0) scale(0.6) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(105vh) translateX(var(--drift-end)) scale(1.3) rotate(var(--rot-end)); opacity: 0; }
+        }
+
+        /* ==========================================================================
+           🎬 3. البطاقات الكريستالية الزجاجية (ثابتة وكلاسيكية بدون مؤثرات حواف)
+           ========================================================================== */
+        .screen { 
+            display: none; 
+            min-height: 100vh; 
+            padding: 40px 20px; 
+            position: relative; 
+            z-index: 5;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+        }
+
+        .screen.active { 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .page-container {
+            width: 100%;
+            max-width: 850px;
+            background: rgba(255, 255, 255, 0.06); 
+            padding: 45px 35px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            margin: auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .romantic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .rom-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .page-title {
+            color: #ffd700;
+            font-size: 34px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 15px rgba(255, 20, 147, 0.6);
+        }
+
+        .highlight {
+            color: #ff3385;
+            text-shadow: 0 0 10px rgba(255, 51, 133, 0.6);
+            font-weight: 900;
+        }
+
+        .page-content {
+            font-size: 21px;
+            line-height: 1.9;
+            color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.7); 
+            font-weight: 700;
+        }
+
+        /* ==========================================================================
+           🔘 4. الأزرار والمفاتيح التفاعلية
+           ========================================================================== */
+        .nav-buttons {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            width: 100%;
+        }
+
+        .nav-btn, .btn, .secret-btn {
+            background: linear-gradient(45deg, #ff1493, #aa00ff);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 20, 147, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 15;
+        }
+
+        .nav-btn:hover, .btn:hover, .secret-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.4);
+        }
+
+        /* ==========================================================================
+           🔒 5. بوابة الدخول الملكية
+           ========================================================================== */
+        #lock-screen {
+            background: radial-gradient(circle, #1a0022 0%, #000000 100%);
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 99999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lock-box {
+            padding: 50px 40px;
+            border-radius: 24px;
+            background: rgba(20, 2, 35, 0.9);
+            border: 1px solid rgba(255, 20, 147, 0.3);
+            width: 90%;
+            max-width: 460px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 40px rgba(255, 20, 147, 0.2);
+        }
+
+        .lock-input {
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            border: 2px solid #ff1493;
+            background: rgba(0,0,0,0.7);
+            color: #ffffff;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 25px 0;
+            letter-spacing: 3px;
+        }
+
+        /* ==========================================================================
+           🎬 6. لوحة السينما والعداد والألعاب
+           ========================================================================== */
+        #intro-screen { 
+            background: #000000; 
+            position: fixed; 
+            width: 100%; 
+            height: 100%; 
+            z-index: 99998; 
+            display: none; 
+            justify-content: center; 
+            align-items: center; 
+            flex-direction: column; 
+        }
+
+        .intro-text-container { max-width: 85%; text-align: center; }
+
+        .intro-scene {
+            font-size: 32px;
+            color: #ffd700;
+            font-family: 'Amiri', serif;
+            opacity: 0;
+            display: none;
+            line-height: 2;
+        }
+        
+        .cinema-fade {
+            display: block;
+            animation: cinemaEffect 4.8s ease-in-out forwards;
+        }
+
+        @keyframes cinemaEffect {
+            0% { opacity: 0; transform: scale(0.9) translateY(15px); filter: blur(5px); }
+            15% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+            85% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+            100% { opacity: 0; transform: scale(1.05) translateY(-15px); filter: blur(5px); }
+        }
+
+        .counter-grid { display: flex; justify-content: space-around; margin: 25px 0; gap: 12px; }
+        .counter-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px 10px; border-radius: 16px; width: 115px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+        }
+        .counter-number { font-size: 36px; font-weight: 900; }
+        #years-count { color: #ff3366; } #months-count { color: #33ccff; } #days-count { color: #ffcc00; }
+
+        .gift-box { font-size: 90px; cursor: pointer; animation: elegantHeartbeat 1.5s infinite ease-in-out; margin: 20px 0; display: inline-block; }
+        @keyframes elegantHeartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+        
+        .game-area { position: relative; width: 100%; height: 280px; background: rgba(0, 0, 0, 0.3); border: 1px dashed rgba(255, 255, 255, 0.2); border-radius: 20px; margin-top: 15px; overflow: hidden; backdrop-filter: blur(8px); }
+        .game-heart { position: absolute; font-size: 38px; cursor: pointer; user-select: none; filter: drop-shadow(0 0 8px #ff0055); }
+        
+        .wish-stars { display: flex; justify-content: center; gap: 22px; font-size: 40px; margin: 25px 0; }
+        .wish-star { cursor: pointer; transition: transform 0.3s ease; } 
+        .wish-star:hover { transform: scale(1.25); text-shadow: 0 0 10px #ffd700; }
+        
+        .secret-box { display: flex; flex-direction: column; gap: 14px; align-items: center; margin: 20px 0; }
+        #secretText, #wishText { margin-top: 20px; font-size: 18px; min-height: 60px; padding: 15px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(15px); border-radius: 14px; width: 100%; }
+        
+        .princess-photo { width: 180px; height: 180px; margin: 0 auto 20px; border: 3px solid #ff1493; border-radius: 50%; overflow: hidden; box-shadow: 0 0 25px rgba(255, 20, 147, 0.4); }
+        #typingLove { font-size: 19px; white-space: pre-wrap; margin-top: 20px; text-align: right; font-weight: 700; }
+
+        .click-particle { position: fixed; pointer-events: none; z-index: 99999; animation: clickBoom 1.3s cubic-bezier(0.1, 0.8, 0.25, 1) forwards; }
+        @keyframes clickBoom { 0% { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translate(var(--cx), var(--cy)) scale(1.8) rotate(var(--rot)); opacity: 0; } }
+
+        .glass-toast {
+            position: fixed; top: 25px; left: 50%; transform: translateX(-50%) translateY(-100px);
+            background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255,255,255,0.2);
+            padding: 12px 28px; border-radius: 50px; backdrop-filter: blur(15px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 100000; color: #fff;
+            font-weight: bold; font-size: 17px; transition: transform 0.4s ease;
+        }
+        .glass-toast.show { transform: translateX(-50%) translateY(0); }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+    <audio id="main-track" loop></audio>
+    <div id="toast" class="glass-toast">👑 نبضة حب تفاعلت بنجاح!</div>
+
+    <div id="lock-screen">
+        <div class="lock-box">
+            <h2 style="color: #ff69b4; font-size: 24px; font-weight: 900; margin: 0;">👑 بوابة الأميرة رنيا 👑</h2>
+            <p style="color: #ccc; font-size: 15px; line-height: 1.6; margin-top: 10px;">
+                يرجى إدخال كلمة السر للاستمرار في عالمك السحري<br>
+                <span style="color:#ffd700; font-weight: 700;">كلمة السر المخصصة لكِ (31032013)</span>
+            </p>
+            <input type="password" id="pass-field" class="lock-input" placeholder="••••••••">
+            <button class="btn" onclick="checkGatePassword(event)">افتح البوابة السحرية ✨</button>
+        </div>
+    </div>
+
+    <div id="intro-screen">
+        <div class="intro-text-container">
+            <div class="intro-scene" id="scene-1">إهداء خاص جداً...</div>
+            <div class="intro-scene" id="scene-2">في هذا اليوم الجميل والمميز جداً... ✨</div>
+            <div class="intro-scene" id="scene-3">أشرقت دنيتي بوجود أميرة ملكية خطفت قلبي برقتها.. 👑</div>
+            <div class="intro-scene" id="scene-4">إلى من جعلت دنيتي مليئة بالفرحة والجمال.. ❤️</div>
+            <div class="intro-scene" id="scene-5">جهزي نفسكِ الآن لرحلة سحرية مخصصة لأجلكِ فقط.. 🎬✨</div>
+        </div>
+    </div>
+
+    <div class="screen page-1" id="page-1">
+        <div class="page-container">
+            <h1 class="page-title">👑 موطني وعشقي الوحيد 👑</h1>
+            <div style="font-size:70px; margin:15px 0;">✨❤️✨</div>
+            <p class="page-content">
+                يا <span class="highlight">رنيا</span>...<br>
+                أنتِ لستِ مجرد شخص عابر في حياتي، أنتِ النبض الذي يحيي قلبي في كل ثانية. كلمات الكون بأكمله تعجز عن وصف دفء مشاعري تجاهك، كل عام وأنتِ النور الساطع الذي يضيء عتمة أيامي يا أغلى ما أملك. 💖
+            </p>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="nextPage(event)">رحلة الحب 💖</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen page-2" id="page-2">
+        <div class="page-container">
+            <h1 class="page-title">👼 ملاكي الطاهر ونور عيني 👼</h1>
+            <div style="font-size:70px; margin:15px 0;">🕊️🌸💖</div>
+            <p class="page-content">
+                يا نبض قلبي <span class="highlight">رنيا</span>... أرى في عينيكِ طمأنينة الدنيا بأسرها. لقد أرسلكِ الله لي لتكوني ملاكي الحارس، وبلسم روحي الشافي. مجرد ابتسامة منكِ قادرة على محو كل أحزاني وتبديلها بسعادة أبدية لا تنتهي. أحبكِ فوق الحب حباً. 🤍
+            </p>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevPage(event)">⬅ لقلبكِ</button>
+                <button class="nav-btn" onclick="nextPage(event)">التالي ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen page-3" id="page-3">
+        <div class="page-container">
+            <h1 class="page-title">🌹 توأم روحي ونبض الوجدان 🌹</h1>
+            <div style="font-size:70px; margin:15px 0;">🌹💞✨</div>
+            <p class="page-content">
+                حبيبتي <span class="highlight">رنيا</span>... روحكِ التقت بروحي فاصبحنا كياناً واحداً لا يقبل التجزئة. وجودكِ معي يحول تفاصيل الحياة العادية إلى لوحات عشق ساحرة. أنتِ الهواء الذي أتنفسه، والوطن الذي ألجأ إليه دائماً. ✨
+            </p>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevPage(event)">⬅ لقلبكِ</button>
+                <button class="nav-btn" onclick="nextPage(event)">التالي ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen page-4" id="page-4">
+        <div class="page-container">
+            <h1 class="page-title">🌙 ميلاد قمر عمري الزاهر 🌙</h1>
+            <div class="counter-grid">
+                <div class="counter-box"><div class="counter-number" id="years-count">0</div><div class="counter-label">سنة حب ❤️</div></div>
+                <div class="counter-box"><div class="counter-number" id="months-count">0</div><div class="counter-label">شهر عشق 🌙</div></div>
+                <div class="counter-box"><div class="counter-number" id="days-count">0</div><div class="counter-label">يوم غرام ✨</div></div>
+            </div>
+            <p style="font-size:18px; color:#ffffff; font-weight: 700;">🎂 في 31 مارس، تجمّلت الدنيا وأشرقت الأرض بقدومكِ السعيد لقلبي (2013).</p>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevPage(event)">⬅ لقلبكِ</button>
+                <button class="nav-btn" onclick="nextPage(event)">التالي ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen page-5" id="page-5">
+        <div class="page-container">
+            <h1 class="page-title" style="color: #ff3385;">❤️ حبيبتي الأبدية وعالمي وعشقي ❤️</h1>
+            <p style="font-size: 18px; margin: 0; font-weight: bold;">أنتِ كل ما أتمناه وأحتاجه في هذه الحياة.. وجودكِ معي هو أثمن وأجمل نعمة وهبني إياها ربي 💖</p>
+            
+            <div class="romantic-grid">
+                <div class="rom-card">
+                    <h3 style="color: #ff69b4; margin: 0 0 10px 0;">✉️ رسالة من أعماق قلبي</h3>
+                    <p style="font-size: 14px; line-height: 1.7; text-align: justify; margin: 0;">كل ثانية أقضيها بجواركِ هي عمر كامل من السعادة والسرور. وجودكِ يملأ تفاصيل أيامي ببهجة لا توصف. أنتِ النبض الحقيقي الساكن في صدري، وبدونكِ لا أستطيع العيش، أحبكِ اليوم وغداً وإلى الأبد.</p>
+                </div>
+                
+                <div class="rom-card">
+                    <h3 style="color: #ff69b4; margin: 0 0 10px 0;">⏰ عداد لحظاتنا السعيدة</h3>
+                    <div style="font-size: 32px; font-weight: 900; color: #ffd700;">365+</div>
+                    <p style="font-size: 13px; margin: 5px 0 0 0;">يوم عِشناه معاً في جنة الغرام وهو كنز لا يُقدر بثمن ولنا أكثر من سنة نعرف بعضنا بعضاً ❤️</p>
+                </div>
+
+                <div class="rom-card">
+                    <h3 style="color: #ff69b4; margin: 0 0 10px 0;">🔍 أسباب عشقي وهيامي بكِ</h3>
+                    <ul style="font-size: 13px; text-align: right; list-style: '💖 '; padding-right: 20px; margin: 0; line-height: 1.8;">
+                        <li>ضحكتكِ الفاتنة التي تأسر قلبي وتذهب بعقلي</li>
+                        <li>عيناكِ الساحرتان اللتان أرى فيهما كل جمال الدنيا</li>
+                        <li>حنكِ الطيب النقي الذي لا يوجد مثله في الوجود</li>
+                    </ul>
+                </div>
+
+                <div class="rom-card">
+                    <h3 style="color: #ff69b4; margin: 0 0 10px 0;">🎁 هدية الشوق والحب</h3>
+                    <p style="font-size: 14px; margin: 0 0 10px 0;">أنتِ الهدية الغالية التي أرسلها القدر لي لتُسعد عمري...</p>
+                    <button class="secret-btn" style="padding: 6px 15px; font-size: 13px;" onclick="showToast('🎁 أنتِ أعظم واغلى هدية أرسلها القدر لي!')">افتحي الهدية 📦</button>
+                </div>
+            </div>
+
+            <p style="margin-top: 25px; font-size: 19px; font-weight: bold; color: #ffd700;">أعشقكِ أكثر مع كل شروق شمس.. أنتِ كوني، وأماني، ونهاية بحثي عن السعادة 🌹</p>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevPage(event)">⬅ لقلبكِ</button>
+                <button class="nav-btn" onclick="nextPage(event)">التالي ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen page-6" id="page-6">
+        <div class="page-container">
+            <h1 class="page-title">🎁 صندوق عشقي الأبدي لكِ 🎁</h1>
+            <p class="page-content">اضغطي بنعومة على الصندوق لتكتشفي المفاجأة السحرية المخبأة لأجلكِ.. ✨</p>
+            <div id="giftBox" class="gift-box" onclick="openMagicGiftStage(event)">🎁</div>
+            <div id="giftInside" style="display:none;">
+                <div style="font-size:70px;">💍🌹🧸❤️</div>
+                <h2 style="color:#FFD700; font-weight: 900; margin: 15px 0;">عهدي الأبدي ليكي</h2>
+                <p class="page-content">كل سنة وأنتِ ملكة قلبي المتربعة على عرشه، لو كان بيدي لأهديتكِ عمري بأكمله، ونبضات قلبي لتتحدث بنبضها عن حبي الجارف لكِ يا أميرتي الغالية رنيا. ❤️</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevPage(event)">⬅ لقلبكِ</button>
+                <button class="nav-btn" onclick="nextPage(event)">التالي ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen page-7" id="page-7">
+        <div class="page-container">
+            <h1 class="page-title">💌 رسائل غرامية سرية من قلبي 💌</h1>
+            <div class="secret-box">
+                <button class="secret-btn" style="width:85%" onclick="openSecret(0, event)">💌 نفحة الحب الأولى</button>
+                <button class="secret-btn" style="width:85%" onclick="openSecret(1, event)">🌹 همسة العشق الثانية</button>
+                <button class="secret-btn" style="width:85%" onclick="openSecret(2, event)">❤️ وثيقة الغرام الثالثة</button>
+                <div id="secretText">اضغطي على إحدى الرسائل لقراءتها بقلبكِ...</div>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevPage(event)">⬅ لقلبكِ</button>
+                <button class="nav-btn" onclick="nextPage(event)">التالي ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen page-8" id="page-8">
+        <div class="page-container">
+            <h1 class="page-title">🎮 لعبة نبضات قلبي الهائمة بكِ 🎮</h1>
+            <p style="font-size:16px; font-weight: 700;">اجمعي القلوب الـ 10 التي تطير عشقاً واشتياقاً لكي لتربحي السر العظيم المخبأ! ❤️</p>
+            <div class="game-score">نبضات الحب المجمعة: <span id="score" style="color:#ff1493; font-size:24px;">0</span> / 10</div>
+            <div class="game-area" id="heartGame"></div>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevPage(event)">⬅ لقلبكِ</button>
+                <button class="nav-btn" onclick="nextPage(event)">التالي ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen page-9" id="page-9">
+        <div class="page-container">
+            <h1 class="page-title">🌌 أمنيات النجوم الساطعة في حُبّكِ 🌌</h1>
+            <p class="page-content">اضغطي على أي نجمة متلألئة في السماء لتكتشفي أمنية دافئة صاغها قلبي لكِ:</p>
+            <div class="wish-stars">
+                <div class="wish-star" onclick="showWish(0, event)">⭐</div>
+                <div class="wish-star" onclick="showWish(1, event)">🌟</div>
+                <div class="wish-star" onclick="showWish(2, event)">✨</div>
+                <div class="wish-star" onclick="showWish(3, event)">💫</div>
+                <div class="wish-star" onclick="showWish(4, event)">🌠</div>
+            </div>
+            <div id="wishText">تنتظرك أمنية ناصعة خلف كل نجمة لتخبركِ بمقدار غلاكِ...</div>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevPage(event)">⬅ لقلبكِ</button>
+                <button class="nav-btn" onclick="nextPage(event)">التالي ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen page-10" id="page-10">
+        <div class="page-container">
+            <div style="border: 1px solid rgba(255, 255, 255, 0.2); padding: 25px; background: rgba(255,255,255,0.02); border-radius: 15px;">
+                <h1 style="color: #ffd700; font-size: 26px; font-weight: 900; margin: 0 0 15px 0;">🏆 Certificate of Eternal Love 🏆</h1>
+                <p style="font-size: 18px; line-height: 2;">
+                    تُمنح هذه الشهادة الغرامية الفاخرة الموثقة بنبضات القلب إلى الأميرة الآسرة وعشقي الأبدي والوحيد:<br>
+                    <span class="highlight" style="font-size: 34px;">Rania</span><br><br>
+                    لتتويجها رسمياً وبكل فخر ومحبة بلقب: <br>
+                    <span style="color: #ffd700; font-size: 25px; font-weight: 900;">ملكة جمال قلبي وأميرة هذا الكون لعام 2026 👑</span>
+                </p>
+                <p style="color: #ffd700; font-size: 22px; margin-top: 25px; font-weight: 700;">محبكِ وموطنكِ الأبدي للأبد ❤️</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevPage(event)">⬅ لقلبكِ</button>
+                <button class="nav-btn" onclick="nextPage(event)">التالي ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen page-11" id="page-11">
+        <div class="page-container">
+            <h1 class="page-title">🌹 حكاية عشقي الأبدية لرنيا 🌹</h1>
+            <div class="princess-photo">
+                <img src="princess.jpg" alt="Rania" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div id="typingLove"></div>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevPage(event)">⬅ لقلبكِ</button>
+                <button class="nav-btn" onclick="nextPage(event)">صفحة الاعتذار 🥺❤️</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen page-12" id="page-12">
+        <div class="page-container">
+            <h1 class="page-title" style="color: #ff3366;">🌹 اعتذار من أعماق قلبي 🌹</h1>
+            <div style="font-size:70px; margin:15px 0;">🥺❤️✨</div>
+            <p class="page-content">
+                حبيبتي الغالية <span class="highlight">رنيا</span>...<br>
+                أود أن أتقدم لكِ بكامل اعتذاري لأن هذه الرسالة جاءت متأخرة ولم تصلكِ في الوقت المحدد والمنتظر. يعز عليّ ذلك كثيراً، ولكنني لم أتمكن من إرسالها في الوقت السالف لظروف خارجة عن إرادتي منعتني من ذلك.<br><br>
+                لنا أكثر من سنة كاملة نعرف بعضنا، تشاركنا فيها أجمل الذكريات، وأتمنى من كل قلبي أن يشفع لي حبّي وغلاكِ عندكِ لتقبلي هذا الاعتذار البسيط. ❤️
+            </p>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="prevPage(event)">⬅ للوراء</button>
+                <button class="nav-btn" onclick="restartJourney(event)">🔄 نبدأ رحلة الحب من جديد</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 12;
+
+        const landscapes = [
+            "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=1920", 
+            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1920", 
+            "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?q=80&w=1920", 
+            "https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=1920", 
+            "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1920", 
+            "https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?q=80&w=1920", 
+            "https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1920", 
+            "https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=1920", 
+            "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1920", 
+            "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?q=80&w=1920", 
+            "https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1920",
+            "https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1920" 
+        ];
+
+        const songs = [
+            "song1.mp3", "song2.mp3", "song3.mp3", "song4.mp3", "song5.mp3",
+            "song6.mp3", "song7.mp3", "song8.mp3", "song9.mp3", "song10.mp3", "song11.mp3", "song12.mp3"
+        ];
+
+        const secretMessages = [
+            "💖 ملهمتي رنيا... أتمنى في كل مرة تتصفحين فيها هذا المكان أن تتذكري أن هناك قلباً ينبض لكِ وحدكِ، ويعشق تفاصيلكِ، ومستعد لفعل أي مستحيل لرؤية بسمتكِ الفاتنة. ❤️",
+            "🌹 حبيبتي الغالية رنيا... قد تباعد بيننا المسافات والدروب، لكن أرواحنا ملتحمة في سماء الهوى، ودعائي لكِ لا ينقطع أبداً بأن يحميكِ الله ويسعد قلبكِ النقي في كل خطوة. ✨",
+            "🎂 طفلتي وأميرتي الفاتنة رنيا ❤️ كل عام وأنتِ الحب الحقيقي والوحيد في عمري، وكل عام وضحكتكِ تنير كوني الصغير. دمتِ لي عمراً جميلاً لا ينتهي. مع كل وجداني وسعادتي. ❤️"
+        ];
+
+        const wishes = [
+            "🌹 أمنيتي الأولى: أن تظلي غارقة في السعادة والراحة، وألا يعرف الحزن أو الضيق طريقاً لقلبكِ العذب يا رنيا.",
+            "❤️ أمنيتي الثانية: أن يحفظ الله لي هذا الوجه الملائكي والقلب الأبيض لرنيا من كل شر أو سوء.",
+            "✨ أمنيتي الثالثة: أن تتحقق كل أمانيكِ وطموحاتكِ الكبيرة، وتصلي لأعلى القمم وأنتِ في كامل بهجتكِ.",
+            "🌙 أمنيتي الرابعة: أن يديم الله ابتسامتكِ؛ لأنها الملاذ الآمن والوحيد الذي يهون عليّ مشاق الحياة.",
+            "💖 أمنيتي الخامسة: أن تبقي معي وإلى جواري دائماً يا أجمل نِعم ربي وأغلى عطايا القدر لعمري يا رنيا."
+        ];
+
+        const loveMessage = `حبيبتي ونبض فؤادي رنيا...\n\nلو كانت كل نبضة من نبضات قلبي تترجم بوردة...\nلكنتُ قد صنعتُ لكِ جنة من الياسمين لا يسكنها غيرنا.\n\nولو كان العمر يُهدى للناس...\nلكنتُ قد وهبتكِ عمري، وأيامي، ونور عيني فداكِ.\n\nلقد مرت سنة كاملة على معرفتنا، وأنتِ كل ما أملك.\n\nبكل ما في الوجدان من عشق وولاء رومانسي خالص...\n\nإلى الأبد وعمري فداكِ ❤️`;
+
+        // ==========================================================================
+        // 🔮 محرك النجوم الخلفية الهادئة
+        // ==========================================================================
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 1;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * 0.4 - 0.2;
+                this.color = `rgba(255, 255, 255, ${Math.random() * 0.3 + 0.1})`;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                else if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                else if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            for (let i = 0; i < 65; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particlesArray.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ==========================================================================
+        // 🦋 محرك تساقط الفراشات وقلوب الغرام
+        // ==========================================================================
+        function startContinuousAmbientParticles() {
+            const symbols = ['🦋', '❤️', '✨', '💖', '🌹', '🌟'];
+            const colors = ['#ff007f', '#ff00ff', '#ff00aa', '#ffd700', '#ffffff'];
+            
+            setInterval(() => {
+                if (document.getElementById("lock-screen").style.display === "none") {
+                    const p = document.createElement('div');
+                    p.className = 'ambient-particle';
+                    p.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+                    
+                    const driftEnd = (Math.random() * 300 - 150) + "px";
+                    const rotEnd = (Math.random() * 260 - 130) + "deg";
+                    
+                    p.style.left = Math.random() * 100 + "vw";
+                    p.style.fontSize = (Math.random() * 20 + 22) + "px"; 
+                    p.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    p.style.setProperty('--drift-end', driftEnd);
+                    p.style.setProperty('--rot-end', rotEnd);
+                    
+                    document.body.appendChild(p);
+                    setTimeout(() => p.remove(), 8000);
+                }
+            }, 250);
+        }
+
+        window.onload = function() {
+            startContinuousAmbientParticles();
+        };
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.innerText = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 3500);
+        }
+
+        function triggerInteractiveClickEffects(e) {
+            if (!e) return;
+            const x = e.clientX;
+            const y = e.clientY;
+            const icons = ['🦋', '❤️', '✨', '💖', '🌹'];
+            
+            for (let i = 0; i < 12; i++) {
+                const p = document.createElement('div');
+                p.className = 'click-particle';
+                p.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                p.style.left = x + "px";
+                p.style.top = y + "px";
+                p.style.fontSize = (Math.random() * 18 + 18) + "px";
+                
+                p.style.setProperty('--cx', (Math.random() - 0.5) * 260 + "px");
+                p.style.setProperty('--cy', (Math.random() - 0.5) * 260 - 40 + "px");
+                p.style.setProperty('--rot', (Math.random() * 360) + "deg");
+                
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1300);
+            }
+        }
+
+        function checkGatePassword(e) {
+            const val = document.getElementById("pass-field").value.trim();
+            if (val === "31032013") {
+                triggerInteractiveClickEffects(e);
+                document.getElementById("lock-screen").style.display = "none";
+                showToast("👑 أهلاً بكِ في محراب العشق يا ملكتي رنيا 👑");
+                playTrackForPage(1);
+                runCinemaIntro();
+            } else {
+                alert("❌ كلمة السر خاطئة يا نبض قلبي! حاولي مجدداً.");
+            }
+        }
+
+        function runCinemaIntro() {
+            const introScreen = document.getElementById("intro-screen");
+            introScreen.style.display = "flex";
+            const scenes = ["scene-1", "scene-2", "scene-3", "scene-4", "scene-5"];
+            let delay = 0;
+
+            scenes.forEach((sceneId, index) => {
+                setTimeout(() => {
+                    if (index > 0) document.getElementById(scenes[index - 1]).classList.remove("cinema-fade");
+                    document.getElementById(sceneId).classList.add("cinema-fade");
+                }, delay);
+                delay += 4300;
+            });
+
+            setTimeout(() => {
+                introScreen.style.display = "none";
+                showPage(1);
+            }, delay);
+        }
+
+        function playTrackForPage(pageNumber) {
+            const track = document.getElementById("main-track");
+            if (track) {
+                track.src = songs[pageNumber - 1];
+                track.play().catch(e => console.log("تفاعل صوتي مطلوب"));
+            }
+        }
+
+        function showPage(pageNumber) {
+            document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+            const targetPage = document.getElementById(`page-${pageNumber}`);
+            if (targetPage) {
+                setTimeout(() => { targetPage.classList.add("active"); }, 50);
+            }
+
+            document.body.style.background = `linear-gradient(rgba(15, 0, 20, 0.4), rgba(30, 0, 45, 0.5)), url('${landscapes[pageNumber - 1]}') no-repeat center center fixed`;
+            document.body.style.backgroundSize = "cover";
+
+            if(document.getElementById("intro-screen").style.display !== "flex") {
+                playTrackForPage(pageNumber);
+            }
+
+            if (pageNumber === 4) updateAgeCounterSmooth();
+            if (pageNumber === 8) startHeartGame();
+            if (pageNumber === 11) typingMessage();
+        }
+
+        function nextPage(e) { triggerInteractiveClickEffects(e); if (currentPage < totalPages) { currentPage++; showPage(currentPage); } }
+        function prevPage(e) { triggerInteractiveClickEffects(e); if (currentPage > 1) { currentPage--; showPage(currentPage); } }
+        
+        function openSecret(id, e) { 
+            triggerInteractiveClickEffects(e); 
+            document.getElementById("secretText").innerText = secretMessages[id]; 
+            showToast("💌 فُتحت الهمسة الغرامية بنجاح!");
+        }
+        
+        function showWish(id, e) { 
+            triggerInteractiveClickEffects(e); 
+            document.getElementById("wishText").innerText = wishes[id]; 
+            showToast("✨ أمنية قلبية أضاءت سماواتكِ!");
+        }
+        
+        function openMagicGiftStage(e) {
+            triggerInteractiveClickEffects(e);
+            const gift = document.getElementById("giftBox");
+            gift.innerHTML = "💘";
+            setTimeout(() => {
+                gift.style.display = "none";
+                document.getElementById("giftInside").style.display = "block";
+                showToast("🎁 فُتحت هدية العمر العظيمة!");
+            }, 500);
+        }
+
+        let score = 0;
+        function startHeartGame() {
+            const game = document.getElementById("heartGame");
+            game.innerHTML = ""; score = 0;
+            document.getElementById("score").innerHTML = score;
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement("div");
+                heart.className = "game-heart";
+                heart.innerHTML = "❤️";
+                heart.style.left = Math.random() * 85 + "%";
+                heart.style.top = Math.random() * 70 + "%";
+                heart.onclick = function (e) {
+                    triggerInteractiveClickEffects(e);
+                    this.remove(); score++;
+                    document.getElementById("score").innerHTML = score;
+                    if (score === 10) {
+                        setTimeout(() => { 
+                            showToast("🏆 مبروك الاستحواذ على دقات قلبي كاملة!");
+                            alert("❤️ لقد نجحتِ في الإمساك بجميع نبضاتي الطائرة، قلبي ملككِ بالكامل يا رنيا!"); 
+                        }, 300);
+                    }
+                };
+                game.appendChild(heart);
+            }
+        }
+
+        let typingTimer;
+        function typingMessage() {
+            let i = 0; let box = document.getElementById("typingLove");
+            if (!box) return; box.innerHTML = "";
+            clearInterval(typingTimer);
+            typingTimer = setInterval(() => {
+                box.innerHTML += loveMessage.charAt(i); i++;
+                if (i >= loveMessage.length) clearInterval(typingTimer);
+            }, 45);
+        }
+
+        function updateAgeCounterSmooth() {
+            const birthDate = new Date("2013-03-31T00:00:00");
+            const today = new Date();
+            let years = today.getFullYear() - birthDate.getFullYear();
+            let months = today.getMonth() - birthDate.getMonth();
+            let days = today.getDate() - birthDate.getDate();
+            if (days < 0) { months--; days += new Date(today.getFullYear(), today.getMonth(), 0).getDate(); }
+            if (months < 0) { years--; months += 12; }
+            
+            document.getElementById("years-count").innerText = years;
+            document.getElementById("months-count").innerText = months;
+            document.getElementById("days-count").innerText = days;
+        }
+
+        function restartJourney(e) { triggerInteractiveClickEffects(e); currentPage = 1; showPage(currentPage); }
+    </script>
+</body>
+</html>
